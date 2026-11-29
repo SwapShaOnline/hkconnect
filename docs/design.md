@@ -103,6 +103,10 @@ first); `POST v1 /vehicles/{id}/tripinfo/detail` echoing a trip's raw
 `tripStartTime`/`tripEndTime`/`serviceTID` returns its GPS route and harsh
 braking / rapid acceleration / speeding counts. The reference implementation
 skips the detail call for Hyundai non-EVs; it works on the Creta.
+History depth (checked 29 November 2026 on the Creta and on a user's i20
+N Line): the month call returns data only for the current month and the three
+before it, while the day call goes back to 1 December 2025. Whether the day
+window is 12 calendar months or a rolling 365 days is not yet known.
 
 The full endpoint inventory and status is in [api-coverage.md](api-coverage.md).
 

@@ -9,6 +9,12 @@ library and the `hkc` CLI are versioned together.
 
 ## [Unreleased]
 
+### Documentation
+
+- Trip history depth: month summaries only cover the current month and the
+  three before it, while single days go back about 12 months. Documented in
+  the README, `hkc trips --help`, the MCP `get_trips` tool and the skill.
+
 ### Changed
 
 - `hkc valet` and the MCP `set_valet_mode` tool return as soon as the

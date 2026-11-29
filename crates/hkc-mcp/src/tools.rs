@@ -188,7 +188,9 @@ pub struct TripsArgs {
     pub vehicle: Option<String>,
     /// A month as YYYY-MM for that month's totals and the days with trips.
     /// Defaults to the current month (India time) when neither month nor
-    /// date is given.
+    /// date is given. Hyundai only keeps month summaries for the current
+    /// month and the three before it; an older month comes back empty, so
+    /// ask for its days with date (which goes back about 12 months).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub month: Option<String>,
     /// A day as YYYY-MM-DD (India time) to list that day's trips.

@@ -48,7 +48,7 @@ server as described in the [setup guide](docs/mcp.md).
 | Area | Status |
 |---|---|
 | Hyundai India and Kia India, older (non-CCS2) protocol | Supported |
-| Reads: vehicles, status, location, info, trips | Verified on a real car (2024 Hyundai Creta, petrol, automatic) |
+| Reads: vehicles, status, location, info, trips | Verified on a real car (2024 Hyundai Creta, petrol, automatic); also reported working by a user on a 2022 Hyundai i20 N Line (petrol, automatic) |
 | Lock | Verified on a real car (2024 Hyundai Creta): confirmed by the car in about 30 s |
 | Remote start with climate, stop | Verified on a real car (2024 Hyundai Creta): start confirmed in about 33 s, stop in about 15 s |
 | Unlock | Verified on a real car (2024 Hyundai Creta): confirmed by the car in about 12 s |
@@ -200,6 +200,14 @@ hkc --json status            # machine-readable output
 hkc -c "My Creta" status     # pick a car (required when the account has several)
 hkc -v status                # show API calls (never secrets)
 ```
+
+**How far back trip history goes.** Hyundai's server keeps less history for
+month summaries than for single days. Checked on two cars (a 2024 Creta and
+a 2022 i20 N Line) in November 2026: `hkc trips --month` returned data only
+for the current month and the three before it, while `hkc trips --day`
+returned trips back to 1 December 2025, about 12 months. Older days come
+back empty. For anything older than four months, ask for one day at a time
+with `--day`. No way to get history from before the 12 months is known.
 
 ### Shell completions and man page
 

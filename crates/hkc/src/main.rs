@@ -94,10 +94,12 @@ enum Command {
     },
     /// Trip history. With no options: this month's summary.
     Trips {
-        /// A month, e.g. 2026-11.
+        /// A month, e.g. 2026-11. The server only keeps the current month
+        /// and the three before it; use --day for older dates.
         #[arg(long, conflicts_with = "day")]
         month: Option<String>,
-        /// A day, e.g. 2026-11-17: lists that day's trips.
+        /// A day, e.g. 2026-11-17: lists that day's trips. Goes back about
+        /// 12 months.
         #[arg(long)]
         day: Option<jiff::civil::Date>,
         /// With --day: show the driving events of trip N.
