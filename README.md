@@ -205,9 +205,11 @@ hkc -v status                # show API calls (never secrets)
 month summaries than for single days. Checked on two cars (a 2024 Creta and
 a 2022 i20 N Line) in November 2026: `hkc trips --month` returned data only
 for the current month and the three before it, while `hkc trips --day`
-returned trips back to 1 December 2025, about 12 months. Older days come
-back empty. For anything older than four months, ask for one day at a time
-with `--day`. No way to get history from before the 12 months is known.
+returned trips for the current month and the 11 before it: back to
+1 December 2025, with 25 to 30 November 2025 empty on both cars. Both
+limits count whole calendar months, so on the 1st of each month the oldest
+month drops out. For anything older than four months, ask for one day at a
+time with `--day`. No way to get history from before the 12 months is known.
 
 ### Shell completions and man page
 
