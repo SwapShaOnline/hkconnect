@@ -98,8 +98,8 @@ enum Command {
         /// and the three before it; use --day for older dates.
         #[arg(long, conflicts_with = "day")]
         month: Option<String>,
-        /// A day, e.g. 2026-11-17: lists that day's trips. Goes back about
-        /// 12 months.
+        /// A day, e.g. 2026-11-17: lists that day's trips. Covers the current
+        /// month and the 11 before it.
         #[arg(long)]
         day: Option<jiff::civil::Date>,
         /// With --day: show the driving events of trip N.

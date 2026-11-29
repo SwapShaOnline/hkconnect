@@ -105,8 +105,10 @@ braking / rapid acceleration / speeding counts. The reference implementation
 skips the detail call for Hyundai non-EVs; it works on the Creta.
 History depth (checked 29 November 2026 on the Creta and on a user's i20
 N Line): the month call returns data only for the current month and the three
-before it, while the day call goes back to 1 December 2025. Whether the day
-window is 12 calendar months or a rolling 365 days is not yet known.
+before it, while the day call returns the current month and the 11 before
+it (back to 1 December 2025; 25 to 30 November 2025 empty on both cars,
+though the Creta drove every day of 1 to 5 December). Both windows count
+calendar months, not a rolling number of days.
 
 The full endpoint inventory and status is in [api-coverage.md](api-coverage.md).
 

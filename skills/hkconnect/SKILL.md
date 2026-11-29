@@ -76,7 +76,7 @@ the user which car, do not pick one.
     when the user wants to see or map the path.
   - History depth: `month` only returns data for the current month and the
     three before it; older months come back empty even when the car was
-    driven. `date` goes back about 12 months. For an older month, ask for
+    driven. `date` covers the current month and the 11 before it. For an older month, ask for
     its days one at a time instead of reporting "no trips".
 - **Location and trips are personal data.** Don't put coordinates or routes
   into files, commits, issues or messages unless the user asks.
